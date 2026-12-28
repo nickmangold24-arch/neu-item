@@ -1,0 +1,39 @@
+name: ItemControl bauen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repository herunterladen
+        uses: actions/checkout@v4
+
+      - name: Java 25 installieren
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: ZIP entpacken
+        run: |
+          unzip -o ItemControl-GitHub-Source-FIXED.zip -d .
+
+      - name: Gradle einrichten
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2.1'
+
+      - name: Fabric Mod bauen
+        working-directory: ItemControl
+        run: gradle build
+
+      - name: JAR speichern
+        uses: actions/upload-artifact@v4
+        with:
+          name: ItemControl-Fabric-1.21.11
+          path: ItemControl/build/libs/*.jar
