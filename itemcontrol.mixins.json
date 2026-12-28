@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "de.nixmc.itemcontrol.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["ItemEntityMixin", "RecipeManagerMixin", "EntityDimensionMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
